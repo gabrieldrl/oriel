@@ -9,7 +9,8 @@ import Security
 /// the certificate and a removed device could come back on an old ticket.
 ///
 /// Two application protocols tell a pairing connection from a session before any data:
-/// `oriel/1` (a session: paired devices only) and `oriel-pair/1` (pairing, one message each way).
+/// `oriel/1` (a session: paired devices only) and `oriel-pair/1` (pairing, one message each way);
+/// a third, `oriel-stats/1`, carries the Mac's stats and nothing else (docs/mac-stats-plan.md).
 /// A host offers both for good (`serverALPNs`, the compatibility floor): a device from the first
 /// public build speaks nothing else, and a server that offers neither of its protocols fails its
 /// handshake (-9838 on the device) before a word of Sill is said. A later generation's `oriel/2`
@@ -32,7 +33,11 @@ public enum RemoteTLS {
     /// host adds a later generation beside these and never drops one: a host that no longer serves
     /// such a device still completes its `oriel/1` handshake, reads its hello through the device
     /// gate and says "update"; without `oriel/1` the device sees only a failed handshake and redials.
-    public static let serverALPNs = [sessionALPN, pairingALPN]
+    public static let serverALPNs = [sessionALPN, pairingALPN, statsALPN]
+    /// The Mac's stats (docs/mac-stats-plan.md): one kind 57 request from the device, then kind 57
+    /// reports from the host until either closes. Trusted as a session is, never one. Offered beside
+    /// the two above; a device that dials it at an older host fails the handshake (-9838).
+    public static let statsALPN = "oriel-stats/1"
     /// The SNI every client sends, so a dynamic DNS or MagicDNS name never crosses the network in
     /// clear. The host ignores it.
     public static let serverName = "oriel"

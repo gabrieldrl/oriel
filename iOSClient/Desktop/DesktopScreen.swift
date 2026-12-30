@@ -28,6 +28,8 @@ struct DesktopScreen: View {
     @State private var infoOpen = UserDefaults.standard.bool(forKey: "SillInfoOpen")
     /// The Mac's Settings, from the info panel (MacSettingsScreen): the session's Mac.
     @State private var macSettings: String?
+    /// The Mac's stats, from a tap on its name (MacStatsScreen, as a sheet): the session's Mac.
+    @State private var statsMac: String?
     /// Trackpad input: the whole screen is a relative trackpad that moves a cursor drawn on the
     /// picture, and the iPad's own pointer is the Mac's, instead of a touch landing where it touches.
     /// It follows a pointer device (PointerDeviceMonitor) as one connects or the last goes; the toggle
@@ -86,6 +88,13 @@ struct DesktopScreen: View {
             .sheet(item: Binding(get: { macSettings.map(MacSettingsID.init) }, set: { macSettings = $0?.id })) { which in
                 MacSettingsScreen(client: client, macID: which.id) { macSettings = nil }
             }
+            .sheet(item: Binding(get: { statsMac.map(MacSettingsID.init) }, set: { statsMac = $0?.id })) { which in
+                MacStatsScreen(client: client, macID: which.id, presentation: .sheet) { statsMac = nil }
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+            }
+            // A widget's tap.
+            .onChange(of: client.statsRequest) { _, id in if let id { statsMac = id; client.statsRequest = nil } }
             // A hardware keyboard types on the Mac whenever one is attached: nothing here takes it.
             .onReceive(HardwareKeyboardMonitor.shared.$attached) { overlay.update(attached: $0) }
             // A pointer device connecting or the last one going sets the mode; one already attached
@@ -126,14 +135,10 @@ struct DesktopScreen: View {
                 }
                 // The Mac's name just above the picture, centred, in line with the info button.
                 .overlay(alignment: .top) {
-                    Text(client.macName)
-                        .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.85))
-                        .lineLimit(1)
+                    MacNameButton(name: client.macName, size: 15, onTap: showStats)
                         .frame(maxWidth: max(panelSize.width - 2 * (InfoButton.size + 16), 0))
                         .alignmentGuide(.top) { $0[.bottom] + Self.infoGap + (InfoButton.size - $0.height) / 2 }
                         .opacity(1 - ripple)
-                        .accessibilityAddTraits(.isHeader)
                 }
                 // The Mac and this device run different Oriels (VersionMatch): which one to update, at
                 // the picture's top until a tap puts it away.
@@ -216,6 +221,12 @@ struct DesktopScreen: View {
         }
     }
 
+    /// A tap on the Mac's name: its stats, over the stream. Only a saved Mac has a link to them.
+    private var showStats: (() -> Void)? {
+        guard let macID = client.session?.macID else { return nil }
+        return { infoOpen = false; statsMac = macID }
+    }
+
     private func toggleInfo() { withAnimation(.spring(duration: 0.35, bounce: 0.12)) { infoOpen.toggle() } }
 
     // MARK: iPhone
@@ -265,7 +276,7 @@ struct DesktopScreen: View {
     }
 
     private var phoneTopBar: some View {
-        PhoneTopBar(client: client, infoOpen: infoOpen, onInfo: toggleInfo, onDisconnect: leave)
+        PhoneTopBar(client: client, infoOpen: infoOpen, onInfo: toggleInfo, onName: showStats, onDisconnect: leave)
             .opacity(1 - ripple)
     }
 

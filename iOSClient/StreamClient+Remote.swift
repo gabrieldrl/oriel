@@ -174,6 +174,7 @@ extension StreamClient {
     /// Writes the list only (`recomputeMacs` itself writes what it learns of a Mac's door).
     func storeSavedMacs() {
         if !savedMacsSeeded { UserDefaults.standard.set(SavedMacs.encode(savedMacs), forKey: SavedMacs.defaultsKey) }
+        WidgetShare.publish(SavedMacs.encode(savedMacs))
     }
 
     /// Forget: the record only. The Mac lists this device until it is removed there, and the
@@ -269,24 +270,8 @@ extension StreamClient {
         return "\(path.status)|\(interfaces)|\(path.isExpensive)"
     }
 
-    /// This device's IPv4 networks (address and prefix), for the dial order's "a subnet this device
-    /// shares".
-    static func localIPv4Networks() -> [(address: [UInt8], prefix: Int)] {
-        var out: [(address: [UInt8], prefix: Int)] = []
-        var list: UnsafeMutablePointer<ifaddrs>?
-        guard getifaddrs(&list) == 0, let first = list else { return [] }
-        defer { freeifaddrs(list) }
-        for entry in sequence(first: first, next: { $0.pointee.ifa_next }) {
-            let i = entry.pointee
-            guard let addr = i.ifa_addr, addr.pointee.sa_family == UInt8(AF_INET), let mask = i.ifa_netmask,
-                  i.ifa_flags & UInt32(IFF_UP) != 0, i.ifa_flags & UInt32(IFF_LOOPBACK) == 0 else { continue }
-            let a = addr.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { $0.pointee.sin_addr.s_addr }
-            let m = mask.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { $0.pointee.sin_addr.s_addr }
-            let bytes = withUnsafeBytes(of: a) { Array($0) }
-            out.append((bytes, UInt32(bigEndian: m).nonzeroBitCount))
-        }
-        return out
-    }
+    /// This device's IPv4 networks (RemoteDialPolicy.localIPv4Networks).
+    static func localIPv4Networks() -> [(address: [UInt8], prefix: Int)] { RemoteDialPolicy.localIPv4Networks() }
 
     // MARK: Remote dials
 
@@ -794,6 +779,11 @@ extension StreamClient {
     /// poster or a message could otherwise add a look-alike "Mac" that collects keystrokes).
     func handleOpenURL(_ url: URL) {
         guard url.scheme?.lowercased() == "oriel" else { return }
+        // A widget's tap: that Mac's stats.
+        if let macID = WidgetShare.statsMac(url) {
+            if savedMac(macID) != nil { statsRequest = macID }
+            return
+        }
         switch PairLink.parse(url.absoluteString) {
         case .success(let link):
             pendingLink = link

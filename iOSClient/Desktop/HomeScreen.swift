@@ -8,7 +8,8 @@ import StreamProtocol
 /// MacProbe, docs/reachable-plan.md); and Connect, which connects by the best way (nearby when it
 /// is listed there, else remotely at its saved addresses, as a tap on the picture does), its
 /// chevron a menu of every route: the nearby row and each saved address, with whether it answered
-/// the last check, and the Mac's Settings (MacSettingsScreen). The card's own menu has those and Forget. Above them the status line (not the idle
+/// the last check, the Mac's Stats (MacStatsScreen, full screen, no session) and its Settings
+/// (MacSettingsScreen); a stats button beside Connect opens the same. The card's own menu has those and Forget. Above them the status line (not the idle
 /// "Looking for Macs…"); at the bottom, Add a Mac, a quick-control pill, whose sheet is the old connect
 /// screen (ConnectScreen) on its pairing card, with the nearby Macs not yet paired under it. The
 /// same sheet comes up by itself when a tap's ask makes a Mac show its code, and for an outside
@@ -29,6 +30,8 @@ struct HomeScreen: View {
         var id: Self { self }
     }
     @State private var sheet: Sheet?
+    /// A Mac's stats, full screen before any session (MacStatsScreen).
+    @State private var statsMac: String?
     /// The card last tapped: its picture dims under a spinner while the dial runs.
     @State private var dialing: String?
 
@@ -84,6 +87,12 @@ struct HomeScreen: View {
                     .preferredColorScheme(.dark)
             }
         }
+        .fullScreenCover(item: Binding(get: { statsMac.map(MacSettingsID.init) }, set: { statsMac = $0?.id })) { which in
+            MacStatsScreen(client: client, macID: which.id, presentation: .full) { statsMac = nil }
+        }
+        // A widget's tap.
+        .onChange(of: client.statsRequest) { _, id in if let id { statsMac = id; client.statsRequest = nil } }
+        .onAppear { if let id = client.statsRequest { statsMac = id; client.statsRequest = nil } }
         // A tap's ask makes the Mac show its code, or a pairing link came in: the card for it.
         .onChange(of: client.homeAsk) { _, ask in if ask?.phase == .shown, sheet == nil { sheet = .pairing } }
         .onChange(of: client.pendingLink) { _, link in if link != nil, sheet == nil { sheet = .pairing } }
@@ -185,9 +194,10 @@ struct HomeScreen: View {
             .contentShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
             .onTapGesture { connect(mac) }
             .overlay(alignment: .bottom) {
-                HStack(alignment: .bottom, spacing: 10) {
+                HStack(alignment: .bottom, spacing: 8) {
                     label(name, state: state, awake: extendedUse(mac.macID))
                     Spacer(minLength: 0)
+                    statsButton(mac.macID, name: name)
                     connectButton(mac, row: row)
                 }
                 .padding(10)
@@ -242,6 +252,21 @@ struct HomeScreen: View {
         .padding(.vertical, 9)
         .background { InfoGlass(shape: RoundedRectangle(cornerRadius: 16, style: .continuous), lit: false) }
         .accessibilityElement(children: .combine)
+    }
+
+    /// The Mac's stats, full screen, without connecting: a round glass button beside Connect.
+    private func statsButton(_ macID: String, name: String) -> some View {
+        Button { statsMac = macID } label: {
+            Image(systemName: "chart.xyaxis.line")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 38, height: 38)
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .background { InfoGlass(shape: Circle(), lit: false) }
+        .accessibilityLabel("Stats")
+        .accessibilityHint("Shows \(name)’s battery, CPU, memory, disk, network and power.")
     }
 
     /// Connect, by the best way; the chevron's menu, by any one of them.
@@ -301,6 +326,7 @@ struct HomeScreen: View {
                 }
             }
         }
+        Button { statsMac = mac.macID } label: { Label("Stats", systemImage: "chart.xyaxis.line") }
         Button { sheet = .settings(mac.macID) } label: { Label("Settings", systemImage: "gearshape") }
     }
 
@@ -384,6 +410,7 @@ struct HomeScreen: View {
 
     @ViewBuilder private func menu(_ mac: SavedMac) -> some View {
         Button { connect(mac) } label: { Label("Connect", systemImage: "play.display") }
+        Button { statsMac = mac.macID } label: { Label("Stats", systemImage: "chart.xyaxis.line") }
         Button { sheet = .settings(mac.macID) } label: { Label("Settings", systemImage: "gearshape") }
         Button(role: .destructive) {
             MacDesktops.shared.forget(mac.macID)

@@ -1,11 +1,16 @@
 import Foundation
 
-/// What Oriel.app asks SillAwake, its launch daemon for Extended Use (docs/extended-use-plan.md),
-/// over XPC: whether to hold the Mac awake for this connection. The daemon disables sleep while any
-/// connection holds, and lets go of a connection's hold when the connection goes.
+/// What Oriel.app asks SillAwake, its launch daemon (docs/extended-use-plan.md), over XPC: whether to
+/// hold the Mac awake for this connection, and the chip's power for the Mac's stats, which only root
+/// can read. The daemon disables sleep while any connection holds, and lets go of a connection's hold
+/// when the connection goes.
 @objc public protocol SillAwakeXPC {
     /// `reply`: whether sleep is disabled now, and the error when the daemon could not do as asked.
     func hold(_ on: Bool, reply: @escaping (Bool, String?) -> Void)
+    /// The chip's power now, for the Mac's stats on a Mac whose battery doesn't report its load
+    /// (docs/mac-stats-plan.md): powermetrics' `combined_power` (CPU, GPU, Neural Engine) over a
+    /// quarter second, in milliwatts. `reply`: the reading (negative for none), and the error when there is none.
+    func power(reply: @escaping (Double, String?) -> Void)
 }
 
 /// The daemon's names, and who may talk to whom.

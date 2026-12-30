@@ -262,4 +262,25 @@ enum RemoteDialPolicy {
             return true
         }
     }
+
+    #if canImport(Darwin)
+    /// This device's IPv4 networks (address and prefix), for the dial order's "a subnet this device
+    /// shares". Not pure: it reads the interfaces (getifaddrs).
+    static func localIPv4Networks() -> [(address: [UInt8], prefix: Int)] {
+        var out: [(address: [UInt8], prefix: Int)] = []
+        var list: UnsafeMutablePointer<ifaddrs>?
+        guard getifaddrs(&list) == 0, let first = list else { return [] }
+        defer { freeifaddrs(list) }
+        for entry in sequence(first: first, next: { $0.pointee.ifa_next }) {
+            let i = entry.pointee
+            guard let addr = i.ifa_addr, addr.pointee.sa_family == UInt8(AF_INET), let mask = i.ifa_netmask,
+                  i.ifa_flags & UInt32(IFF_UP) != 0, i.ifa_flags & UInt32(IFF_LOOPBACK) == 0 else { continue }
+            let a = addr.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { $0.pointee.sin_addr.s_addr }
+            let m = mask.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { $0.pointee.sin_addr.s_addr }
+            let bytes = withUnsafeBytes(of: a) { Array($0) }
+            out.append((bytes, UInt32(bigEndian: m).nonzeroBitCount))
+        }
+        return out
+    }
+    #endif
 }

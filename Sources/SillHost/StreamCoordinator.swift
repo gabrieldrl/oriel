@@ -2494,8 +2494,12 @@ package final class StreamCoordinator {
                                                       gestures: TrackpadGesture.generation, clipboard: clipboard.advertised,
                                                       sound: sound.advertised, displays: displays.advertised,
                                                       showing: active.listed.showing, curtain: curtain.advertised,
-                                                      desktops: desktops.advertised, keepAwake: keepAwake.advertised)))
+                                                      desktops: desktops.advertised, keepAwake: keepAwake.advertised,
+                                                      stats: statsAdvertised)))
     }
+
+    /// The window lists' `stats`: a host with a TLS door serves `oriel-stats/1` (docs/mac-stats-plan.md).
+    private var statsAdvertised: Int? { server.homeTLS || remote != nil ? MacStatsReport.generation : nil }
 
     private func broadcastList() { server.broadcast(listMessage()) }
 

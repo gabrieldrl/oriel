@@ -192,6 +192,8 @@ final class StreamClient: ObservableObject {
     /// A oriel://pair link from outside the app (Camera, Messages, simctl openurl): never acted on
     /// until the person confirms it.
     @Published var pendingLink: PairLink?
+    /// A widget's tap (WidgetShare.statsURL): the Mac whose stats to open, taken by the screen showing.
+    @Published var statsRequest: String?
 
     // Pairing at home (StreamClient+Home.swift). Published on main.
     /// The ask a tap on a row that pairs first made, and what the Mac answered; the home card
@@ -848,6 +850,9 @@ final class StreamClient: ObservableObject {
     /// (`WindowList.keepAwake`) and its last state; a change made away from the Mac bumps the revision,
     /// so the Mac's Settings page shows it.
     @Published var hostKeepAwake: Int?
+    /// The Mac's stats (docs/mac-stats-plan.md): whether this session's Mac serves them
+    /// (`WindowList.stats`), so its stats screen says "Update Oriel" without dialling one that can't.
+    @Published var hostStats: Int?
     @Published var keepAwake: KeepAwake?
     @Published var keepAwakeRevision = 0
     /// This connection has sent the change that waited, if any.
@@ -983,6 +988,8 @@ final class StreamClient: ObservableObject {
         #else
         savedMacs = SavedMacs.decode(UserDefaults.standard.string(forKey: SavedMacs.defaultsKey))
         #endif
+        // The widgets read the saved Macs from the Keychain (WidgetShare).
+        WidgetShare.publish(SavedMacs.encode(savedMacs))
         // Back from the background: the pings stopped while the app was suspended, which is no loss;
         // and the browsers, whose connection to mDNSResponder iOS may have made defunct meanwhile, are
         // made again (`cameForward`, issue #69).
@@ -3271,6 +3278,7 @@ final class StreamClient: ObservableObject {
         resetCurtain()
         resetDesktops()
         resetKeepAwake()
+        hostStats = nil
     }
 
     // MARK: - Client → host
@@ -3747,6 +3755,7 @@ final class StreamClient: ObservableObject {
                 self.hostCurtainChanged(list.curtain)
                 self.hostDesktopsChanged(list.desktops)
                 self.hostKeepAwakeChanged(list.keepAwake)
+                if self.hostStats != list.stats { self.hostStats = list.stats }
                 if !self.sessionListed {
                     self.sessionListed = true
                     #if DEBUG

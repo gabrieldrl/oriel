@@ -10,8 +10,8 @@ func check(_ name: String, _ ok: Bool) { if ok { passes += 1; print("ok   \(name
 typealias D = DoorPolicy
 typealias T = DoorPolicy.Trust
 let origins: [OriginPolicy.Origin] = [.loopback, .direct, .vpn, .lan, .internet]
-let session = RemoteTLS.sessionALPN, pairing = RemoteTLS.pairingALPN
-check("the ALPNs are oriel/1 and oriel-pair/1", session == "oriel/1" && pairing == "oriel-pair/1")
+let session = RemoteTLS.sessionALPN, pairing = RemoteTLS.pairingALPN, stats = RemoteTLS.statsALPN
+check("the ALPNs are oriel/1, oriel-pair/1 and oriel-stats/1", session == "oriel/1" && pairing == "oriel-pair/1" && stats == "oriel-stats/1")
 
 // MARK: Before start (the origin gate)
 
@@ -39,7 +39,7 @@ for o in origins {
 
 // MARK: The verify block
 
-let alpns: [String?] = [session, pairing, nil, "h2", "oriel/2", "ORIEL/1", ""]
+let alpns: [String?] = [session, pairing, stats, nil, "h2", "oriel/2", "ORIEL/1", ""]
 func allTrusts() -> [T] {
     var out: [T] = []
     for bits in 0..<64 {
@@ -50,7 +50,7 @@ func allTrusts() -> [T] {
 }
 func trustOracle(_ door: D.Door, _ alpn: String?, _ t: T) -> Bool {
     guard t.hasKey else { return false }
-    if alpn == "oriel/1" { return door == .home ? (t.paired || !t.requirePairing) : t.paired }
+    if alpn == "oriel/1" || alpn == "oriel-stats/1" { return door == .home ? (t.paired || !t.requirePairing) : t.paired }
     if alpn == "oriel-pair/1" { return door == .home ? true : t.remotePairingOpen }
     return false
 }
@@ -59,7 +59,7 @@ for door in [D.Door.home, .remote] { for a in alpns { for t in allTrusts() {
     vb += 1
     if D.trusts(door, alpn: a, t) == trustOracle(door, a, t) { vbOK += 1 } else { print("  verify \(door) \(a ?? "nil") \(t)") }
 } } }
-check("verify block: \(vbOK) of \(vb) combinations (2 doors × 7 ALPNs × 64 trusts) match §4.2's table", vb == vbOK)
+check("verify block: \(vbOK) of \(vb) combinations (2 doors × 8 ALPNs × 64 trusts) match §4.2's table", vb == vbOK)
 check("verify, home oriel/1: a paired key", D.trusts(.home, alpn: session, T(paired: true)))
 check("verify, home oriel/1: an unpaired key with Require pairing on is refused", !D.trusts(.home, alpn: session, T(paired: false, requirePairing: true)))
 check("verify, home oriel/1: any key while Require pairing is off", D.trusts(.home, alpn: session, T(paired: false, requirePairing: false)))
@@ -88,6 +88,10 @@ func readyOracle(_ door: D.Door, _ alpn: String?, _ t: T, _ n: Int) -> D.AtReady
         if n >= 8 { return .goodbye("busy") }
         return .session
     case (.remote, "oriel-pair/1"?): return t.remotePairingOpen ? .pairing : .refuse("unpaired")
+    case (.home, "oriel-stats/1"?): return (t.paired || !t.requirePairing) ? .stats : .refuse("unpaired")
+    case (.remote, "oriel-stats/1"?):
+        if !t.paired { return .refuse("unpaired") }
+        return t.remoteAccess ? .stats : .goodbye("remoteOff")
     default: return .refuse("unpaired")
     }
 }
@@ -97,6 +101,16 @@ for door in [D.Door.home, .remote] { for a in alpns { for t in allTrusts() { for
     if D.atReady(door, alpn: a, t, remoteSessions: n) == readyOracle(door, a, t, n) { rdOK += 1 } else { print("  ready \(door) \(a ?? "nil") \(t) \(n)") }
 } } } }
 check("at .ready: \(rdOK) of \(rd) combinations (× 0, 7, 8, 9 remote sessions) match §4.2's table", rd == rdOK)
+// The stats link (docs/mac-stats-plan.md): trusted as a session, never one, and no session limit.
+check("stats, home: a paired key gets a stats link", D.atReady(.home, alpn: stats, T(paired: true), remoteSessions: 0) == .stats)
+check("stats, home: an unpaired key with Require pairing on is refused",
+      D.atReady(.home, alpn: stats, T(paired: false, requirePairing: true), remoteSessions: 0) == .refuse("unpaired"))
+check("stats, remote: Remote Access off says so", D.atReady(.remote, alpn: stats, T(paired: true, remoteAccess: false), remoteSessions: 0) == .goodbye("remoteOff"))
+check("stats, remote: an unpaired key is refused, Require pairing off or not",
+      D.atReady(.remote, alpn: stats, T(paired: false, requirePairing: false, remoteAccess: true), remoteSessions: 0) == .refuse("unpaired"))
+check("stats, remote: eight sessions don't keep a stats link out",
+      D.atReady(.remote, alpn: stats, T(paired: true, remoteAccess: true), remoteSessions: 8) == .stats)
+check("stats: never a session", [D.Door.home, .remote].allSatisfy { D.atReady($0, alpn: stats, T(paired: true, remoteAccess: true), remoteSessions: 0) != .session })
 check("at .ready, home oriel/1: the session needs no Remote Access and has no session limit",
       D.atReady(.home, alpn: session, T(paired: true, remoteAccess: false), remoteSessions: 100) == .session)
 check("at .ready, home oriel/1: checked again: a key the list lost since the handshake is refused",

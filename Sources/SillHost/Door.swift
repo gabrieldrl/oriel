@@ -139,7 +139,9 @@ final class Door {
     // MARK: Admission
 
     /// What DoorPolicy knows about a key, from the snapshot as it is now.
-    private func trustFor(_ fp: Data?, _ t: TrustSnapshot) -> DoorPolicy.Trust {
+    private func trustFor(_ fp: Data?, _ t: TrustSnapshot) -> DoorPolicy.Trust { Self.trustFor(fp, t) }
+
+    private static func trustFor(_ fp: Data?, _ t: TrustSnapshot) -> DoorPolicy.Trust {
         DoorPolicy.Trust(hasKey: fp != nil, paired: fp.map { t.paired[$0] != nil } ?? false, requirePairing: t.requirePairing,
                          remoteAccess: t.remoteAccess, pairingOpen: t.pairingOpen,
                          remotePairingOpen: t.remotePairingOpen)
@@ -250,6 +252,9 @@ final class Door {
         case .pairing:
             guard let fp else { refuse(id, "unpaired"); c.cancel(); return }
             readPairRequest(id, c, fp)
+        case .stats:
+            guard let fp else { refuse(id, "unpaired"); c.cancel(); return }
+            admitStats(id, c, fp, t)
         case .goodbye(let reason):
             // A paired key the door does not serve now: it proved itself, so its source starts clean.
             // Closed with a FIN and a drain (`closeWithGoodbye`): the device has sent its hello by
@@ -307,6 +312,21 @@ final class Door {
                 let peer = ClientRoute.Peer(fingerprint: fp, name: snapshot.paired[fp], cableDevice: cable)
                 server.serve(c, route: .home(origin, peer: peer), hello: hello, admitted: { print("Client connected: \(endpoint)") })
             }
+        }
+    }
+
+    /// `oriel-stats/1` (docs/mac-stats-plan.md): a paired key clears its source, then the link is
+    /// MacStatsService's. Never a session: no gate, no route, nothing that follows sessions. The
+    /// service asks `admitted` again every sample, from the snapshot as it is then, so whatever would
+    /// close a session (Remove, Require pairing, Remote Access off) ends the link within one.
+    private func admitStats(_ id: ObjectIdentifier, _ c: NWConnection, _ fp: Data, _ t: TrustSnapshot) {
+        guard let server, let p = pending.removeValue(forKey: id) else { return }
+        p.deadline?.cancel()
+        let name = t.paired[fp]
+        if name != nil { forgive(p.source) }
+        let kind = self.kind, trust = self.trust
+        server.macStats.serve(c, who: name ?? "a device", away: kind == .remote) {
+            DoorPolicy.atReady(kind, alpn: RemoteTLS.statsALPN, Self.trustFor(fp, trust.snapshot), remoteSessions: 0) == .stats
         }
     }
 

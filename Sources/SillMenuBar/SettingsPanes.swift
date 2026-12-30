@@ -307,6 +307,13 @@ private struct PermissionsPane: View {
                     permissions.requestAccessibility()
                 }
             }
+            Section {
+                PermissionRow(title: "Full Disk Access", allowed: permissions.fullDiskAccess,
+                              explanation: "Optional. Lets your devices see what fills this Mac’s disk: Documents, Photos, iCloud Drive and more.",
+                              button: "Open System Settings…") {
+                    permissions.openPrivacyPane("Privacy_AllFiles")
+                }
+            }
             if permissions.relaunchSuggested, !permissions.screenRecording {
                 Section {
                     LabeledContent("Screen Recording works once Oriel reopens.") {

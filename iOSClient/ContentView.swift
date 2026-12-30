@@ -18,6 +18,8 @@ struct ContentView: View {
             // The harness gets the app's own client so `-SillLive 1` can put a real session inside
             // the fake screen; without that argument it never touches it.
             LayoutHarness(spec: spec, live: client)
+        } else if let demo = MacStatsDemo.fromLaunchArguments {
+            MacStatsDemo(spec: demo, client: client)
         } else {
             app
         }
@@ -1402,3 +1404,58 @@ private struct ColumnOverFooter: Layout {
         return (subviews[0].sizeThatFits(proposal), subviews[1].sizeThatFits(proposal))
     }
 }
+
+#if DEBUG
+// MARK: - The stats screen's demo (DEBUG only)
+
+/// `-SillStatsDemo full|sheet`, with `-SillStatsCase laptop|desktop|approval|offline|older` (laptop
+/// the default): the Mac's stats screen on a made-up Mac (MacStatsModel.demo), no link and no Mac.
+/// `full` is the screen as a home card opens it; `sheet` is it over a stand-in for the stream, at
+/// half height, as a tap on the Mac's name opens it. Done puts it away; a tap on the stand-in brings
+/// it back.
+struct MacStatsDemo: View {
+    struct Spec {
+        var sheet: Bool
+        var demo: DemoCase
+    }
+
+    static var fromLaunchArguments: Spec? {
+        let d = UserDefaults.standard
+        guard let how = d.string(forKey: "SillStatsDemo"), how == "full" || how == "sheet" else { return nil }
+        return Spec(sheet: how == "sheet", demo: DemoCase(rawValue: d.string(forKey: "SillStatsCase") ?? "") ?? .laptop)
+    }
+
+    let spec: Spec
+    @ObservedObject var client: StreamClient
+    @State private var open = true
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            if spec.sheet {
+                // The stream's stand-in: a picture shaped as the Mac's, under the name.
+                VStack(spacing: 10) {
+                    Text(spec.demo.name).font(.system(size: 17, weight: .semibold)).foregroundStyle(.white.opacity(0.85))
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(LinearGradient(colors: [Color(hex: 0x3A4E8C), Color(hex: 0x8C4A6E)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                        .aspectRatio(3024.0 / 1964.0, contentMode: .fit)
+                    Spacer()
+                }
+                .padding(12)
+                .onTapGesture { open = true }
+            } else if !open {
+                Button("Open stats") { open = true }
+            }
+        }
+        .preferredColorScheme(.dark)
+        .sheet(isPresented: Binding(get: { spec.sheet && open }, set: { open = $0 })) {
+            MacStatsScreen(demo: .demo(spec.demo), client: client, presentation: .sheet) { open = false }
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
+        .fullScreenCover(isPresented: Binding(get: { !spec.sheet && open }, set: { open = $0 })) {
+            MacStatsScreen(demo: .demo(spec.demo), client: client, presentation: .full) { open = false }
+        }
+    }
+}
+#endif

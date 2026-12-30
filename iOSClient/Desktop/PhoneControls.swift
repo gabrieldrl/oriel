@@ -1,23 +1,21 @@
 import SwiftUI
 import StreamProtocol
 
-/// The iPhone's bar over the picture, upright (DesktopScreen's phone layout): the Mac's name, then
-/// the info button and Disconnect at the trailing end.
+/// The iPhone's bar over the picture, upright (DesktopScreen's phone layout): the Mac's name (a tap
+/// opens its stats), then the info button and Disconnect at the trailing end.
 struct PhoneTopBar: View {
     @ObservedObject var client: StreamClient
     let infoOpen: Bool
     let onInfo: () -> Void
+    /// A tap on the name: the Mac's stats (MacStatsScreen); nil where there are none to show.
+    let onName: (() -> Void)?
     let onDisconnect: () -> Void
 
     static let height: CGFloat = 44
 
     var body: some View {
         HStack(spacing: 10) {
-            Text(client.macName)
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(.white.opacity(0.85))
-                .lineLimit(1)
-                .accessibilityAddTraits(.isHeader)
+            MacNameButton(name: client.macName, size: 17, onTap: onName)
             Spacer(minLength: 8)
             InfoButton(open: infoOpen, onTap: onInfo)
             PhoneDisconnect(client: client, onDisconnect: onDisconnect)
@@ -109,5 +107,39 @@ struct PhoneControlBar: View {
             .accessibilityAddTraits(lit ? [.isButton, .isSelected] : .isButton)
             .accessibilityAction { action() }
             .frame(maxWidth: vertical ? nil : .infinity)
+    }
+}
+
+/// The Mac's name over the stream: a tap opens its stats (MacStatsScreen), with a small chevron to
+/// say so. Without `onTap`, the name alone.
+struct MacNameButton: View {
+    let name: String
+    let size: CGFloat
+    let onTap: (() -> Void)?
+
+    var body: some View {
+        if let onTap {
+            Button(action: onTap) {
+                HStack(spacing: 4) {
+                    label
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: size * 0.6, weight: .bold))
+                        .foregroundStyle(.white.opacity(0.5))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Shows \(name)’s stats")
+        } else {
+            label
+        }
+    }
+
+    private var label: some View {
+        Text(name)
+            .font(.system(size: size, weight: .semibold))
+            .foregroundStyle(.white.opacity(0.85))
+            .lineLimit(1)
+            .accessibilityAddTraits(.isHeader)
     }
 }

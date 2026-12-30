@@ -24,6 +24,9 @@ final class PermissionsModel {
     /// Settings › General's clipboard section says so while it does not allow every read. Read with
     /// the rest (MacClipboard.access), which never reads the clipboard itself; `.allowed` until then.
     private(set) var clipboardAccess = ClipboardPolicy.MacAccess.allowed
+    /// Full Disk Access, optional: devices' stats then show what fills the disk by kind
+    /// (MacDiskUsage). No alert asks for it; Allow… opens its pane.
+    private(set) var fullDiskAccess = MacDiskUsage.fullDiskAccess()
 
     var allGranted: Bool { screenRecording && accessibility }
 
@@ -40,6 +43,8 @@ final class PermissionsModel {
         let sr = CGPreflightScreenCaptureAccess(), ax = AXIsProcessTrusted()
         if sr != screenRecording { screenRecording = sr }
         if ax != accessibility { accessibility = ax }
+        let fda = MacDiskUsage.fullDiskAccess()
+        if fda != fullDiskAccess { fullDiskAccess = fda }
         let clipboard = MacClipboard.access()
         if clipboard != clipboardAccess { clipboardAccess = clipboard }
         if sr && ax && settings.permissionsOnboardingDismissed { settings.permissionsOnboardingDismissed = false }

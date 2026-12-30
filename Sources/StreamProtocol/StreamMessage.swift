@@ -102,6 +102,9 @@ public enum StreamMessageKind: UInt8 {
     case keepAwake = 56      // both ways: JSON KeepAwake (KeepAwake.swift; docs/extended-use-plan.md) — a device's
                              // mode, the host's state after each window list and every change; only with a host
                              // whose window list says `keepAwake`
+    // The Mac's stats (MacStats.swift; docs/mac-stats-plan.md), only on an `oriel-stats/1` link, never a session.
+    case macStats = 57       // both ways: JSON. Device → host: one MacStatsRequest; host → device: MacStatsReport,
+                             // the history first, then each new sample
     case unknown = 255       // never sent: what parseHeader yields for a kind this build does not know
 }
 

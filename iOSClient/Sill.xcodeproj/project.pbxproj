@@ -34,6 +34,10 @@
 		A1000001000000000000AE0E /* KeyRowSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE0E /* KeyRowSheet.swift */; };
 		A1000001000000000000AE0F /* InfoPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE0F /* InfoPanel.swift */; };
 		A1000001000000000000AE1C /* MacSettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE1C /* MacSettingsScreen.swift */; };
+		A1000001000000000000AE40 /* MacStatsDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE40 /* MacStatsDisplay.swift */; };
+		A1000001000000000000AE41 /* MacStatsLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE41 /* MacStatsLink.swift */; };
+		A1000001000000000000AE42 /* MacStatsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE42 /* MacStatsModel.swift */; };
+		A1000001000000000000AE43 /* MacStatsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE43 /* MacStatsScreen.swift */; };
 		A1000001000000000000AE11 /* HomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE11 /* HomeScreen.swift */; };
 		A1000001000000000000AE10 /* MacDesktops.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE10 /* MacDesktops.swift */; };
 		A1000001000000000000AE0D /* RisingSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE0D /* RisingSheet.swift */; };
@@ -85,6 +89,26 @@
 		A1000001000000000000A402 /* TourOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000F402 /* TourOverlay.swift */; };
 		A1000001000000000000AB01 /* DuoPosture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FB01 /* DuoPosture.swift */; };
 		A1000001000000000000AB02 /* DuoPostureReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FB02 /* DuoPostureReader.swift */; };
+		A2000001000000000000AA01 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF01 /* Palette.swift */; };
+		A2000001000000000000AA02 /* DeviceTLS.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF02 /* DeviceTLS.swift */; };
+		A2000001000000000000AA03 /* MacStatsStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF03 /* MacStatsStyle.swift */; };
+		A2000001000000000000AA04 /* MacWidgetPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF04 /* MacWidgetPolicy.swift */; };
+		A2000001000000000000AA05 /* WidgetShare.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF05 /* WidgetShare.swift */; };
+		A2000001000000000000AB01 /* SavedMacs.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000F016 /* SavedMacs.swift */; };
+		A2000001000000000000AB02 /* RemoteDialPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000F017 /* RemoteDialPolicy.swift */; };
+		A2000001000000000000AB03 /* DeviceIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000F01D /* DeviceIdentity.swift */; };
+		A2000001000000000000AB04 /* MacStatsLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE41 /* MacStatsLink.swift */; };
+		A2000001000000000000AB05 /* MacStatsDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000001000000000000FE40 /* MacStatsDisplay.swift */; };
+		A2000001000000000000AB06 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF01 /* Palette.swift */; };
+		A2000001000000000000AB07 /* DeviceTLS.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF02 /* DeviceTLS.swift */; };
+		A2000001000000000000AB08 /* MacStatsStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF03 /* MacStatsStyle.swift */; };
+		A2000001000000000000AB09 /* MacWidgetPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF04 /* MacWidgetPolicy.swift */; };
+		A2000001000000000000AB0A /* WidgetShare.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF05 /* WidgetShare.swift */; };
+		A2000001000000000000AB0B /* OrielWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF06 /* OrielWidgets.swift */; };
+		A2000001000000000000AB0C /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF07 /* WidgetIntents.swift */; };
+		A2000001000000000000AB0D /* WidgetProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF08 /* WidgetProvider.swift */; };
+		A2000001000000000000AC01 /* StreamProtocol in Frameworks */ = {isa = PBXBuildFile; productRef = A2000001000000000000D002 /* StreamProtocol */; };
+		A2000001000000000000AD01 /* OrielWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A2000001000000000000FF0C /* OrielWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -117,6 +141,10 @@
 		A1000001000000000000FE0E /* KeyRowSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyRowSheet.swift; sourceTree = "<group>"; };
 		A1000001000000000000FE0F /* InfoPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoPanel.swift; sourceTree = "<group>"; };
 		A1000001000000000000FE1C /* MacSettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacSettingsScreen.swift; sourceTree = "<group>"; };
+		A1000001000000000000FE40 /* MacStatsDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStatsDisplay.swift; sourceTree = "<group>"; };
+		A1000001000000000000FE41 /* MacStatsLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStatsLink.swift; sourceTree = "<group>"; };
+		A1000001000000000000FE42 /* MacStatsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStatsModel.swift; sourceTree = "<group>"; };
+		A1000001000000000000FE43 /* MacStatsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStatsScreen.swift; sourceTree = "<group>"; };
 		A1000001000000000000FE11 /* HomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScreen.swift; sourceTree = "<group>"; };
 		A1000001000000000000FE10 /* MacDesktops.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacDesktops.swift; sourceTree = "<group>"; };
 		A1000001000000000000FE0D /* RisingSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RisingSheet.swift; sourceTree = "<group>"; };
@@ -168,7 +196,43 @@
 		A1000001000000000000F402 /* TourOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TourOverlay.swift; sourceTree = "<group>"; };
 		A1000001000000000000FB01 /* DuoPosture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuoPosture.swift; sourceTree = "<group>"; };
 		A1000001000000000000FB02 /* DuoPostureReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuoPostureReader.swift; sourceTree = "<group>"; };
+		A2000001000000000000FF01 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		A2000001000000000000FF02 /* DeviceTLS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceTLS.swift; sourceTree = "<group>"; };
+		A2000001000000000000FF03 /* MacStatsStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacStatsStyle.swift; sourceTree = "<group>"; };
+		A2000001000000000000FF04 /* MacWidgetPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacWidgetPolicy.swift; sourceTree = "<group>"; };
+		A2000001000000000000FF05 /* WidgetShare.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetShare.swift; sourceTree = "<group>"; };
+		A2000001000000000000FF06 /* OrielWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrielWidgets.swift; sourceTree = "<group>"; };
+		A2000001000000000000FF07 /* WidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetIntents.swift; sourceTree = "<group>"; };
+		A2000001000000000000FF08 /* WidgetProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetProvider.swift; sourceTree = "<group>"; };
+		A2000001000000000000FF09 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A2000001000000000000FF0A /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = "<group>"; };
+		A2000001000000000000FF0B /* Sill.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Sill.entitlements; sourceTree = "<group>"; };
+		A2000001000000000000FF0C /* OrielWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OrielWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXContainerItemProxy section */
+		A20000010000000000006001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000010000000000008001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A2000001000000000000E001;
+			remoteInfo = OrielWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A2000001000000000000B004 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A2000001000000000000AD01 /* OrielWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		A1000001000000000000B002 /* Frameworks */ = {
@@ -179,12 +243,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A2000001000000000000B002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2000001000000000000AC01 /* StreamProtocol in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		A1000001000000000000C001 = {
 			isa = PBXGroup;
 			children = (
+				A2000001000000000000C001 /* Widgets */,
+				A2000001000000000000FF0B /* Sill.entitlements */,
+				A2000001000000000000FF02 /* DeviceTLS.swift */,
+				A2000001000000000000FF01 /* Palette.swift */,
 				A1000001000000000000F001 /* SillApp.swift */,
 				A1000001000000000000F002 /* ContentView.swift */,
 				A1000001000000000000F201 /* SillLinks.swift */,
@@ -199,6 +275,7 @@
 				A1000001000000000000FE01 /* StreamSurface.swift */,
 				A1000001000000000000C0D1 /* Desktop */,
 				A1000001000000000000C0D3 /* Sound */,
+				A1000001000000000000C0D4 /* MacStats */,
 				A1000001000000000000FC64 /* StreamClient+Clipboard.swift */,
 				A1000001000000000000FD64 /* ClipboardChip.swift */,
 				A1000001000000000000F402 /* TourOverlay.swift */,
@@ -258,6 +335,7 @@
 		A1000001000000000000C003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				A2000001000000000000FF0C /* OrielWidgets.appex */,
 				A1000001000000000000F007 /* Sill.app */,
 			);
 			name = Products;
@@ -308,6 +386,32 @@
 			path = Sound;
 			sourceTree = "<group>";
 		};
+		A1000001000000000000C0D4 /* MacStats */ = {
+			isa = PBXGroup;
+			children = (
+				A2000001000000000000FF05 /* WidgetShare.swift */,
+				A2000001000000000000FF04 /* MacWidgetPolicy.swift */,
+				A2000001000000000000FF03 /* MacStatsStyle.swift */,
+				A1000001000000000000FE40 /* MacStatsDisplay.swift */,
+				A1000001000000000000FE41 /* MacStatsLink.swift */,
+				A1000001000000000000FE42 /* MacStatsModel.swift */,
+				A1000001000000000000FE43 /* MacStatsScreen.swift */,
+			);
+			path = MacStats;
+			sourceTree = "<group>";
+		};
+		A2000001000000000000C001 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				A2000001000000000000FF06 /* OrielWidgets.swift */,
+				A2000001000000000000FF07 /* WidgetIntents.swift */,
+				A2000001000000000000FF08 /* WidgetProvider.swift */,
+				A2000001000000000000FF09 /* Info.plist */,
+				A2000001000000000000FF0A /* Widgets.entitlements */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -318,10 +422,12 @@
 				A1000001000000000000B001 /* Sources */,
 				A1000001000000000000B002 /* Frameworks */,
 				A1000001000000000000B003 /* Resources */,
+				A2000001000000000000B004 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A20000010000000000006002 /* PBXTargetDependency */,
 			);
 			name = Sill;
 			packageProductDependencies = (
@@ -330,6 +436,26 @@
 			productName = Sill;
 			productReference = A1000001000000000000F007 /* Sill.app */;
 			productType = "com.apple.product-type.application";
+		};
+		A2000001000000000000E001 /* OrielWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A20000010000000000009001 /* Build configuration list for PBXNativeTarget "OrielWidgets" */;
+			buildPhases = (
+				A2000001000000000000B001 /* Sources */,
+				A2000001000000000000B002 /* Frameworks */,
+				A2000001000000000000B003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OrielWidgets;
+			packageProductDependencies = (
+				A2000001000000000000D002 /* StreamProtocol */,
+			);
+			productName = OrielWidgets;
+			productReference = A2000001000000000000FF0C /* OrielWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -343,6 +469,9 @@
 				TargetAttributes = {
 					A1000001000000000000E001 = {
 						CreatedOnToolsVersion = 15.0;
+					};
+					A2000001000000000000E001 = {
+						CreatedOnToolsVersion = 26.0;
 					};
 				};
 			};
@@ -363,6 +492,7 @@
 			projectRoot = "";
 			targets = (
 				A1000001000000000000E001 /* Sill */,
+				A2000001000000000000E001 /* OrielWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -378,6 +508,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A2000001000000000000B003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -385,6 +522,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2000001000000000000AA01 /* Palette.swift in Sources */,
+				A2000001000000000000AA02 /* DeviceTLS.swift in Sources */,
+				A2000001000000000000AA03 /* MacStatsStyle.swift in Sources */,
+				A2000001000000000000AA04 /* MacWidgetPolicy.swift in Sources */,
+				A2000001000000000000AA05 /* WidgetShare.swift in Sources */,
 				A1000001000000000000A001 /* SillApp.swift in Sources */,
 				A1000001000000000000A002 /* ContentView.swift in Sources */,
 				A1000001000000000000A201 /* SillLinks.swift in Sources */,
@@ -403,6 +545,10 @@
 				A1000001000000000000AE0E /* KeyRowSheet.swift in Sources */,
 				A1000001000000000000AE0F /* InfoPanel.swift in Sources */,
 				A1000001000000000000AE1C /* MacSettingsScreen.swift in Sources */,
+				A1000001000000000000AE40 /* MacStatsDisplay.swift in Sources */,
+				A1000001000000000000AE41 /* MacStatsLink.swift in Sources */,
+				A1000001000000000000AE42 /* MacStatsModel.swift in Sources */,
+				A1000001000000000000AE43 /* MacStatsScreen.swift in Sources */,
 				A1000001000000000000AE11 /* HomeScreen.swift in Sources */,
 				A1000001000000000000AE10 /* MacDesktops.swift in Sources */,
 				A1000001000000000000AE0D /* RisingSheet.swift in Sources */,
@@ -462,7 +608,35 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A2000001000000000000B001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2000001000000000000AB01 /* SavedMacs.swift in Sources */,
+				A2000001000000000000AB02 /* RemoteDialPolicy.swift in Sources */,
+				A2000001000000000000AB03 /* DeviceIdentity.swift in Sources */,
+				A2000001000000000000AB04 /* MacStatsLink.swift in Sources */,
+				A2000001000000000000AB05 /* MacStatsDisplay.swift in Sources */,
+				A2000001000000000000AB06 /* Palette.swift in Sources */,
+				A2000001000000000000AB07 /* DeviceTLS.swift in Sources */,
+				A2000001000000000000AB08 /* MacStatsStyle.swift in Sources */,
+				A2000001000000000000AB09 /* MacWidgetPolicy.swift in Sources */,
+				A2000001000000000000AB0A /* WidgetShare.swift in Sources */,
+				A2000001000000000000AB0B /* OrielWidgets.swift in Sources */,
+				A2000001000000000000AB0C /* WidgetIntents.swift in Sources */,
+				A2000001000000000000AB0D /* WidgetProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A20000010000000000006002 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A2000001000000000000E001 /* OrielWidgets */;
+			targetProxy = A20000010000000000006001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A10000010000000000009101 /* Debug */ = {
@@ -593,6 +767,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Sill.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 6;
 				DEVELOPMENT_ASSET_PATHS = "";
@@ -625,6 +800,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Sill.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 6;
 				DEVELOPMENT_ASSET_PATHS = "";
@@ -645,6 +821,58 @@
 				MARKETING_VERSION = 0.3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gabrieldrl.sill;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A20000010000000000009101 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Oriel;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gabrieldrl.sill.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A20000010000000000009102 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Oriel;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gabrieldrl.sill.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_STRICT_CONCURRENCY = minimal;
 				SWIFT_VERSION = 5.0;
@@ -673,6 +901,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		A20000010000000000009001 /* Build configuration list for PBXNativeTarget "OrielWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A20000010000000000009101 /* Debug */,
+				A20000010000000000009102 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -684,6 +921,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		A1000001000000000000D001 /* StreamProtocol */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StreamProtocol;
+		};
+		A2000001000000000000D002 /* StreamProtocol */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = StreamProtocol;
 		};

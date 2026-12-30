@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The app and its widgets share one Keychain group, the app's own (so this device's key, made
+	     before the widgets, is where it was): the saved Macs (WidgetShare) and this device's key
+	     (DeviceIdentity) for a widget's fetch. docs/mac-widgets-plan.md. -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.gabrieldrl.sill</string>
+	</array>
+</dict>
+</plist>

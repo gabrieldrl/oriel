@@ -62,12 +62,13 @@ enum DoorPolicy {
 
     /// The TLS handshake's verify block: trust is the key and the application protocol, nothing
     /// else. `oriel/1` for a paired key, and at home for any key while Require pairing is off;
-    /// `oriel-pair/1` always at home (an ask needs no window), and at the remote door only while a
-    /// window it takes proofs for is open; anything else never.
+    /// `oriel-stats/1` as `oriel/1` (docs/mac-stats-plan.md); `oriel-pair/1` always at home (an ask
+    /// needs no window), and at the remote door only while a window it takes proofs for is open;
+    /// anything else never.
     static func trusts(_ door: Door, alpn: String?, _ t: Trust) -> Bool {
         guard t.hasKey else { return false }
         switch alpn {
-        case RemoteTLS.sessionALPN?:
+        case RemoteTLS.sessionALPN?, RemoteTLS.statsALPN?:
             return door == .home ? t.paired || !t.requirePairing : t.paired
         case RemoteTLS.pairingALPN?:
             return door == .home ? true : t.remotePairingOpen
@@ -84,6 +85,8 @@ enum DoorPolicy {
         /// A pairing connection: read exactly one kind 19 (at most 4 KiB, within the admission
         /// deadline), then treat it as `pairing(_:method:version:)` says.
         case pairing
+        /// A stats link (`oriel-stats/1`): MacStatsService's, never a session.
+        case stats
         /// A paired key the door does not serve now: this goodbye ("remoteOff", "busy"), then close.
         case goodbye(String)
         /// Cancelled with no Sill byte, counted under this word in the minute's summary ("unpaired").
@@ -95,6 +98,9 @@ enum DoorPolicy {
     /// `oriel-pair/1` is read. Remote, as before: an unpaired key is refused, a paired one gets
     /// goodbye `remoteOff` while Remote Access is off and `busy` at `maxRemoteSessions`, and
     /// `oriel-pair/1` is read only while a window the remote door takes proofs for is open.
+    /// `oriel-stats/1` is a stats link wherever `oriel/1` would be a session, with no session limit
+    /// (MacStatsService keeps its own); MacStatsService asks this again every sample, so a change
+    /// that would close a session ends a stats link too.
     static func atReady(_ door: Door, alpn: String?, _ t: Trust, remoteSessions: Int) -> AtReady {
         guard t.hasKey else { return .refuse("unpaired") }
         switch (door, alpn) {
@@ -109,6 +115,11 @@ enum DoorPolicy {
             return .session
         case (.remote, RemoteTLS.pairingALPN?):
             return t.remotePairingOpen ? .pairing : .refuse("unpaired")
+        case (.home, RemoteTLS.statsALPN?):
+            return trusts(.home, alpn: alpn, t) ? .stats : .refuse("unpaired")
+        case (.remote, RemoteTLS.statsALPN?):
+            guard t.paired else { return .refuse("unpaired") }
+            return t.remoteAccess ? .stats : .goodbye(Goodbye.remoteOff)
         default:
             return .refuse("unpaired")
         }

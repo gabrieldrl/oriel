@@ -79,5 +79,10 @@ M = [
     ("after the gate: home, removed read as pairingRequired", F, "            if wasPaired { return Goodbye.removed }", "            if wasPaired { return Goodbye.pairingRequired }"),
     ("after the gate: home drops a key paired meanwhile", F, "            if t.paired { return nil }", "            if t.paired && wasPaired { return nil }"),
     ("after the gate: home keeps a removed key while Require pairing is off", F, "            if wasPaired { return Goodbye.removed }\n", ""),
+    ("stats: never trusted", F, "        case RemoteTLS.sessionALPN?, RemoteTLS.statsALPN?:", "        case RemoteTLS.sessionALPN?:"),
+    ("stats: home not checked again at .ready", F, "return trusts(.home, alpn: alpn, t) ? .stats : .refuse(\"unpaired\")", "return .stats"),
+    ("stats: away with Remote Access off", F, "return t.remoteAccess ? .stats : .goodbye(Goodbye.remoteOff)", "return .stats"),
+    ("stats: a stats link is a session", F, "return t.remoteAccess ? .stats : .goodbye(Goodbye.remoteOff)", "return t.remoteAccess ? .session : .goodbye(Goodbye.remoteOff)"),
+    ("stats: away without a paired key", F, "        case (.remote, RemoteTLS.statsALPN?):\n            guard t.paired else { return .refuse(\"unpaired\") }\n", "        case (.remote, RemoteTLS.statsALPN?):\n"),
 ]
 sys.exit(0 if module.mutate("door-policy", M, sys.argv[1]) else 1)

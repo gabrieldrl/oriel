@@ -86,15 +86,19 @@ public struct WindowList: Codable {
     /// Whether this host keeps itself awake for Extended Use (kind 56, KeepAwake.swift): 1 is
     /// `KeepAwake.generation`. Nil from a host without it: a device sends it no kind 56.
     public var keepAwake: Int?
+    /// Whether this host serves its stats on an `oriel-stats/1` link (kind 57, MacStats.swift): 1 is
+    /// `MacStatsReport.generation`. Nil from a host without them: a connected device says "Update Oriel".
+    public var stats: Int?
 
     public init(macName: String, windows: [WindowInfo], active: StreamSource, launchID: String? = nil,
                 hostVersion: String? = nil, protocol: Int? = nil, gestures: Int? = nil, clipboard: Int? = nil,
                 sound: Int? = nil, displays: Int? = nil, showing: UInt32? = nil, curtain: Int? = nil,
-                desktops: Int? = nil, keepAwake: Int? = nil) {
+                desktops: Int? = nil, keepAwake: Int? = nil, stats: Int? = nil) {
         self.macName = macName; self.windows = windows; self.active = active; self.launchID = launchID
         self.hostVersion = hostVersion; self.protocol = `protocol`; self.gestures = gestures
         self.clipboard = clipboard; self.sound = sound; self.displays = displays; self.showing = showing
         self.curtain = curtain; self.desktops = desktops; self.keepAwake = keepAwake
+        self.stats = stats
     }
 
     /// What streams, as a device of this generation reads it: `display` for an extended display.

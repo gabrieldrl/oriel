@@ -1,0 +1,7 @@
+# Compiled as one module by ../module.py, each file's `import StreamProtocol` dropped, with main.swift.
+flags: -package-name sill
+Sources/StreamProtocol/*.swift
+Sources/SillHost/KeepAwake/KeepAwakePolicy.swift
+Sources/SillHost/MacStats/MacStatsPolicy.swift
+iOSClient/MacStats/MacStatsDisplay.swift
+iOSClient/MacStats/MacWidgetPolicy.swift

@@ -1,7 +1,8 @@
 import Foundation
 import SillAwakeXPC
 
-// SillAwake: Oriel.app's launch daemon for Extended Use (docs/extended-use-plan.md). It runs as root,
+// SillAwake: Oriel.app's launch daemon for Extended Use (docs/extended-use-plan.md), and for the one
+// stat only root can read, the chip's power (powermetrics; docs/mac-stats-plan.md). It runs as root,
 // registered by the app with SMAppService.daemon and allowed by the user once in Login Items, because
 // only root can stop the lid's sleep: `pmset -a disablesleep 1` (SleepDisabled), which also stops idle
 // sleep. The displays still sleep as they would.
@@ -59,6 +60,30 @@ func settle() -> String? {
     return nil
 }
 
+/// powermetrics' `combined_power` over a quarter second, mW (Apple silicon; an Intel Mac's
+/// `package_watts` in its place), or the error's words. Runs on its own queue: it takes a quarter second.
+func readPower() -> (Double, String?) {
+    let p = Process()
+    p.executableURL = URL(fileURLWithPath: "/usr/bin/powermetrics")
+    p.arguments = ["-n", "1", "-i", "250", "--samplers", "cpu_power", "-f", "plist"]
+    let out = Pipe()
+    p.standardOutput = out
+    p.standardError = FileHandle.nullDevice
+    do { try p.run() } catch { return (-1, "powermetrics did not run: \(error.localizedDescription)") }
+    let data = out.fileHandleForReading.readDataToEndOfFile()
+    p.waitUntilExit()
+    guard p.terminationStatus == 0 else { return (-1, "powermetrics failed (\(p.terminationStatus))") }
+    // One plist, NUL-terminated.
+    let plist = data.prefix { $0 != 0 }
+    guard let root = try? PropertyListSerialization.propertyList(from: plist, format: nil) as? [String: Any],
+          let processor = root["processor"] as? [String: Any] else { return (-1, "powermetrics said nothing readable") }
+    if let mw = (processor["combined_power"] as? NSNumber)?.doubleValue { return (mw, nil) }
+    if let w = (processor["package_watts"] as? NSNumber)?.doubleValue { return (w * 1000, nil) }
+    return (-1, "powermetrics gave no power")
+}
+
+let powerQueue = DispatchQueue(label: "SillAwake.power")
+
 /// One connection's side: its hold, by its id.
 final class Holder: NSObject, SillAwakeXPC {
     let id: ObjectIdentifier
@@ -69,6 +94,13 @@ final class Holder: NSObject, SillAwakeXPC {
             if on { holders.insert(id) } else { holders.remove(id) }
             let error = settle()
             reply(disabled, error)
+        }
+    }
+
+    func power(reply: @escaping (Double, String?) -> Void) {
+        powerQueue.async {
+            let (mw, error) = readPower()
+            reply(mw, error)
         }
     }
 }

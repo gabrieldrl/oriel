@@ -15,7 +15,7 @@ func json<T: Encodable>(_ x: T) -> String { String(decoding: try! sorted.encode(
 
 check(StreamMessageKind.keepAwake.rawValue == 56 && StreamMessageKind(rawValue: 56) == .keepAwake, "kind 56 is Extended Use")
 check(StreamMessage.parseHeader(Data([56]) + Data(count: 9) + Data([0, 0, 0, 2]))?.kind == .keepAwake, "its header parses")
-check(StreamMessageKind(rawValue: 55) == .desktopThumbnail && StreamMessageKind(rawValue: 57) == nil, "55 is still a desktop's picture, 57 free")
+check(StreamMessageKind(rawValue: 55) == .desktopThumbnail && StreamMessageKind(rawValue: 57) == .macStats, "55 is still a desktop's picture, 57 the Mac's stats")
 check(json(KeepAwake(mode: "always")) == #"{"mode":"always"}"#, "a device's choice: \(json(KeepAwake(mode: "always")))")
 let full = KeepAwake(mode: "plugged", awake: false, battery: true, onPower: false, problem: nil)
 check(json(full) == #"{"awake":false,"battery":true,"mode":"plugged","onPower":false}"#, "the host's state: \(json(full))")

@@ -365,7 +365,7 @@ let known: [(StreamMessageKind, UInt8)] = [
     (.pairingWanted, 21), (.goodbye, 22), (.hello, 23), (.macMenu, 24), (.pressMenuItem, 25), (.macPointer, 26),
     (.fetchMenu, 27), (.gesture, 28), (.clipboard, 32), (.sound, 47), (.soundControl, 48),
     (.displays, 49), (.displayControl, 50), (.displayThumbnail, 51), (.curtain, 52),
-    (.desktops, 53), (.desktopControl, 54), (.desktopThumbnail, 55), (.keepAwake, 56), (.unknown, 255),
+    (.desktops, 53), (.desktopControl, 54), (.desktopThumbnail, 55), (.keepAwake, 56), (.macStats, 57), (.unknown, 255),
 ]
 for (kind, raw) in known {
     check(kind.rawValue == raw && StreamMessageKind(rawValue: raw) == kind, "kind \(raw) is \(kind)")

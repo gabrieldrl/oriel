@@ -361,6 +361,9 @@ final class StreamServer {
     /// The home door speaks TLS: its TXT record carries `p`, and kind 21 comes only from an
     /// unpaired session.
     var homeTLS: Bool { homeDoor != nil }
+    /// The Mac's stats (docs/mac-stats-plan.md): sampled while this host runs; both TLS doors hand
+    /// it their `oriel-stats/1` links (Door.admitStats).
+    let macStats = MacStatsService()
 
     private var listener: NWListener                 // replaced whole, never reconfigured
     /// The Mac's name and `_oriel._tcp`, a test registration (SILL_TEST_SERVICE_TYPE), or nil (the
