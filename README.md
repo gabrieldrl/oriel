@@ -1,34 +1,66 @@
 # Oriel
 
-Your Mac's windows, on your iPhone and iPad.
+Oriel streams your Mac to your iPhone or iPad, so you can see and control it from anywhere.
 
-Oriel streams any window from your Mac, or the whole desktop, to your iPhone or iPad, and sends
-your touches, trackpad and keys back. The Mac and the device connect directly, over your Wi‑Fi, a
-USB cable or your own VPN such as Tailscale. There's no account, no server and no subscription.
+![A Mac's desktop, streaming to an iPad with Oriel](design/screenshots/oriel-hero.jpg)
 
-## Requirements
+## Features
 
-- A Mac with Apple silicon, on macOS 27 or later
-- An iPhone or iPad on iOS 27 or later
+- Stream your whole desktop, or just one app
+- Switch between your Mac's desktops, or add extra displays
+- Retina resolution, up to 120 fps
+- Hear your Mac's sound on your device
+- Control it with touch, a trackpad or a keyboard, with a shared clipboard
+- Connect over Wi‑Fi, a USB cable, or your own VPN such as Tailscale
+- Turn your Mac's screen off while you use it
+- Keep your Mac awake while you're away
+- See its CPU, memory, power, battery, network and disk, in the app or in widgets
+- No account, no server, no subscription
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Your Macs](design/screenshots/oriel-home.jpg) | ![Desktops and displays](design/screenshots/oriel-displays.jpg) |
+| ![Streaming a single app](design/screenshots/oriel-apps.jpg) | ![Your Mac's stats](design/screenshots/oriel-stats.jpg) |
 
 ## Install
 
-**Mac:** download `Oriel.dmg` from [Releases](https://github.com/gabrieldrl/oriel/releases/latest)
-and drag Oriel to Applications. It isn't notarized yet, so the first time it's blocked: open
-System Settings › Privacy & Security and click Open Anyway.
+You need to build and sign Oriel yourself. You'll need:
 
-**iPhone and iPad:** build it from source (below).
+- A Mac with Apple silicon, on macOS 27 or later
+- An iPhone or iPad, on iOS 27 or later
+- Xcode 27.1 or later, signed in with your Apple Account
 
-## Build from source
+**1. Get the code**
 
-Mac app:
+```
+git clone https://github.com/gabrieldrl/oriel.git
+cd oriel
+```
+
+**2. iPhone and iPad app**
+
+Open `iOSClient/Sill.xcodeproj`. In Signing & Capabilities, for both the `Sill` and `OrielWidgets`
+targets, pick your team and change the bundle ID to your own (the widgets' must be the app's
+followed by `.widgets`). Then run it on your device.
+
+**3. Mac app**
+
+Put your Team ID in `team` in `Sources/SillAwakeXPC/SillAwakeXPC.swift`. Oriel needs it to keep your
+Mac awake. Then build, sign and install:
 
 ```
 Scripts/make-app.sh --install --open
 ```
 
-iPhone and iPad app: open `iOSClient/Sill.xcodeproj`, pick your team and a bundle ID of your own,
-and run it on your device.
+**4. Pair them**
+
+Choose Pair iPhone or iPad… in Oriel's menu on your Mac, and scan the code with your device.
+
+There's also a ready-made `Oriel.dmg` for the Mac in
+[Releases](https://github.com/gabrieldrl/oriel/releases/latest), but it isn't notarized and can't
+keep your Mac awake. The first time you open it, allow it in System Settings › Privacy & Security.
 
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) has everything else.
 
